@@ -75,7 +75,7 @@ const TS_RULES = {
 const IMPORT_ORDER = ["error", { groups: ["builtin", "external", "parent", "sibling", "index"], "newlines-between": "never" }];
 
 export default defineConfig(
-  { ignores: ["node_modules/", "public/"] },
+  { ignores: ["node_modules/", "docs/"] },
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
 
   js.configs.recommended,

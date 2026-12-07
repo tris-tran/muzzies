@@ -121,10 +121,10 @@ rooms. (localhost works either way.)
 ## Deploy
 
 ```sh
-./build.sh         # writes public/: the whole site, static files only
+./build.sh         # writes docs/: the whole site, static files only
 ```
 
-Serve `public/` with any static host (Netlify, Cloudflare Pages, a plain web server…), from any
+Serve `docs/` with any static host (Netlify, Cloudflare Pages, a plain web server…), from any
 folder: the build uses relative paths. To try it locally: `npx vite preview` (http://127.0.0.1:4173).
-GitHub Pages "deploy from a branch" only serves `/` or `/docs`; for `public/` use its GitHub Actions
-deploy instead (upload `public/` as the Pages artifact).
+On GitHub Pages: commit `docs/`, then Settings → Pages → "Deploy from a branch", pick the branch and
+the `/docs` folder.
