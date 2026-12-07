@@ -1,0 +1,15 @@
+# Editor basics for every file.
+# https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+
+# Markdown: two trailing spaces can mean a line break, so don't strip them.
+[*.md]
+trim_trailing_whitespace = false
