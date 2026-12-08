@@ -4,3 +4,7 @@
 const touchOnly = matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
 
 export const isMobile = navigator.userAgentData?.mobile || touchOnly;
+
+// A VR headset's browser (Meta Quest, Pico, Wolvic): the page is a big window in the headset. Its
+// video player works best as the browser's own (our custom controls misbehave there).
+export const isHeadset = /OculusBrowser|PicoBrowser|Wolvic/.test(navigator.userAgent);

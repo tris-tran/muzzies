@@ -1,5 +1,6 @@
 // The Media Chrome elements the video's controls use (VideoBar), registered on import. Loaded only
 // when a video file plays, so it's not in the page's first download.
+import "media-chrome/dist/media-captions-button.js";
 import "media-chrome/dist/media-control-bar.js";
 import "media-chrome/dist/media-controller.js";
 import "media-chrome/dist/media-fullscreen-button.js";

@@ -1,6 +1,7 @@
 // What the chat shows: the room's messages, with knocks (people asking to get in) mixed in by time.
 //   const chat = chatMessages({ room, state, me, person, knocks })   knocks(): see room/connection
-//   chat.list   chat.say(text)
+//   chat.list   chat.say(text)   chat.letIn(user) / chat.turnAway(user): answer a knock
+import { letIn, turnAway } from "../admission/decide.js";
 import { newId } from "../room/doc.js";
 
 export function chatMessages({ room, state, me, person, knocks }) {
@@ -19,6 +20,8 @@ export function chatMessages({ room, state, me, person, knocks }) {
     get list() {
       return list;
     },
+    letIn: (user) => letIn(room, me, user),
+    turnAway: (user) => turnAway(room, me, user),
     say: (text) => room.chat.push([{ id: newId(), from: me.id, text, at: Date.now() }]),
   };
 }

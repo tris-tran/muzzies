@@ -5,13 +5,18 @@ Watch videos together, like watch2gether. A static site with no backend of its o
 - **Rooms**: create one (you're its host) or join with a code or invite link. The code is the part
   after `#` in the address, so only people with the link get in.
 - **Chat**, a **queue** of YouTube videos anyone can add to, and a **player** kept in step for
-  everyone, all the time: play, pause and jumps by anyone move the whole room.
+  everyone, all the time: play, pause and jumps by anyone move the whole room. The chat and the
+  queue are tabs beside the player, as tall as it (the Chat tab counts new messages while closed).
 - **The main video**: the host can also share one video file (up to 10 GB). It's prepared in their
   browser first, then the host names it and queues it between YouTube videos; everyone watches it in a
   normal video player, fetched from the host. Others choose to **start syncing** it, and then the room
   sees how much each of them has loaded ("Bo 61 s ready").
+- **Subtitles** for the main video: the host adds one `.srt` file (one language) next to it. It's
+  read into WebVTT in their browser (UTF-8 or the old Windows encoding) and kept in the room with the
+  main video, so everyone gets it; they show from the start, and each viewer turns them off with CC.
+  Sharing another video drops them.
 - **Chat only**: a switch that hides the player, for chatting on a phone while the video is on another
-  screen (the phone is a person of its own, for now).
+  screen (the phone is a person of its own, for now). It has the same Chat and Queue tabs.
 - **Reactions**: tap an emoji (the bar's, or ＋ for all of them) and a burst of it (15 over 1.5 s)
   floats up over everyone's player. The bar keeps its order: only a new emoji from ＋ joins it, in
   front. They show in fullscreen too (it takes the whole player frame: the video's own fullscreen
@@ -19,7 +24,8 @@ Watch videos together, like watch2gether. A static site with no backend of its o
 - **The player** for the main video is a plain `<video>` with our own controls, built from
   [Media Chrome](https://github.com/muxinc/media-chrome)'s elements (`player/VideoBar.svelte`): a seek
   bar showing what's loaded, play, volume, time, picture-in-picture, fullscreen; keyboard shortcuts;
-  they hide while the mouse rests. Loaded only when a video file plays. YouTube's player can't be
+  they hide while the mouse rests. Loaded only when a video file plays. In a VR headset's browser (Meta Quest,
+  Pico, Wolvic: `device.js`) it's the browser's own player instead, which behaves better there. YouTube's player can't be
   changed: it keeps its own controls, and gets a strip of ours under it (`player/Screen.svelte`) with
   the reactions, fullscreen, and a button to hide the strip (remembered in this browser). On a phone the picker is a sheet along the bottom, and the
   chat has no emoji button (the keyboard has emoji); on a computer the chat gets one.
@@ -76,6 +82,8 @@ src/
   App.svelte          lobby or room
   lobby/              Lobby: create a room, or join one
   room/               Room (opens the doc, wires the parts), RoomHeader, RoomFull (the main layout),
+                      SidePanel (chat and queue tabs, beside the player
+                      or in ChatOnly),
                       connection.svelte.js (the link + who gets through), doc.js (the Yjs doc and its sync),
                       codes.js (room codes), live.svelte.js (Yjs types as Svelte state), flag.svelte.js,
                       single.js + OneTab (one tab per browser)
@@ -91,7 +99,8 @@ src/
   sharing/            the host's file: prepare.js (convert), store.js (OPFS), transfer.js (pieces over the link),
                       feed.js (viewers' player, Media Source Extensions), Preparing (progress),
                       share.svelte.js (the main video, this browser's side), main.js + MainVideo, Buffers,
-                      PickFile, buffers.svelte.js (viewers' buffers)
+                      PickFile, MainName, buffers.svelte.js (viewers' buffers), subtitles.js +
+                      Subtitles (SRT → WebVTT, the card's subtitles row)
   reactions/          reactions.svelte.js (send / receive, recent), Floaters, ReactionBar, EmojiButton,
                       EmojiPicker (emoji-picker-element, its data served from this site)
   device.js           phone or computer      paint.js  data-driven styles (no inline styles)

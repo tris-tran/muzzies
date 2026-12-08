@@ -1,12 +1,13 @@
 <script>
   // The chat panel. messages: [{ id, name, emoji, color, text, mine }], and knocks
   // ({ kind: 'knock', … }, see JoinRequest) mixed in. onsend(text), onaccept(user), onreject(user)
+  // shown: it's on screen (it can wait in a closed tab, see room/SidePanel)
   import JoinRequest from "../admission/JoinRequest.svelte";
   import { isMobile } from "../device.js";
   import EmojiButton from "../reactions/EmojiButton.svelte";
   import Message from "./Message.svelte";
 
-  let { messages, onsend, onaccept, onreject } = $props();
+  let { shown, messages, onsend, onaccept, onreject } = $props();
   let draft = $state("");
   let list = $state();
   let input;
@@ -19,10 +20,10 @@
     draft = "";
   }
 
-  // Keep the newest message in view
+  // Keep the newest message in view (and when it comes back from a closed tab)
   $effect(() => {
     messages.length;
-    if (list) list.scrollTop = list.scrollHeight;
+    if (list && shown) list.scrollTop = list.scrollHeight;
   });
 </script>
 

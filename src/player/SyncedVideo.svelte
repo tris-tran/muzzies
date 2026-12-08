@@ -4,12 +4,14 @@
   // video comes from is up to attach(video, onError) → stop(): the host plays its prepared file,
   // viewers feed it from the host.
   //   target()   where the room says it should be now   version: changes whenever the room's state does
+  //   subtitles: { name, text (WebVTT) } or nothing: shown from the start, CC turns them off
   //   onstatus({ ahead, waiting }) every second: seconds ready past where we are, and whether it's stuck loading
   import { onMount } from "svelte";
+  import { isHeadset } from "../device.js";
   import VideoBar from "./VideoBar.svelte";
   import { follower } from "./follow.js";
 
-  let { attach, target, version, reactions, onchange, onended, onstatus } = $props();
+  let { attach, subtitles, target, version, reactions, onchange, onended, onstatus } = $props();
   let video;
   let ready = $state(false);
   let needsTap = $state(false); // the browser wouldn't start it without a click
@@ -18,6 +20,14 @@
   // Fullscreen takes the player's frame (once the element is defined: set before, it wouldn't stick)
   const fullscreenFrame = (el) => {
     customElements.whenDefined("media-controller").then(() => (el.fullscreenElement = el.closest(".frame")));
+  };
+
+  // The subtitles' text as the <track>'s file, showing
+  const showing = (text) => (el) => {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/vtt" }));
+    el.src = url;
+    el.track.mode = "showing";
+    return () => URL.revokeObjectURL(url);
   };
 
   onMount(() => {
@@ -64,11 +74,10 @@
   });
 </script>
 
-<!-- Media Chrome's controller around a plain <video>: our controls (VideoBar), its keyboard shortcuts.
-     Fullscreen takes the whole player frame, so the reactions float there too. -->
-<media-controller class="player" autohide="2" {@attach fullscreenFrame}>
+{#snippet media(slot)}
   <video
-    slot="media"
+    {@attach (el) => slot && (el.slot = slot)}
+    controls={!slot}
     bind:this={video}
     onloadedmetadata={() => (ready = true)}
     playsinline
@@ -76,10 +85,23 @@
     onpause={() => !video.ended && f?.local(false)}
     onseeked={() => ready && f?.check(false)}
     {onended}
-  ></video>
-  <media-loading-indicator slot="centered-chrome" noautohide></media-loading-indicator>
-  <VideoBar {reactions} />
-</media-controller>
+  >
+    {#if subtitles}<track kind="subtitles" label={subtitles.name} default {@attach showing(subtitles.text)} />{/if}
+  </video>
+{/snippet}
+
+<!-- Media Chrome's controller around a plain <video>: our controls (VideoBar), its keyboard shortcuts.
+     Fullscreen takes the whole player frame, so the reactions float there too. In a VR headset: the
+     browser's own player (see device.js) -->
+{#if isHeadset}
+  {@render media("")}
+{:else}
+  <media-controller class="player" autohide="2" {@attach fullscreenFrame}>
+    {@render media("media")}
+    <media-loading-indicator slot="centered-chrome" noautohide></media-loading-indicator>
+    <VideoBar {reactions} captions={!!subtitles} />
+  </media-controller>
+{/if}
 {#if needsTap}
   <button type="button" class="btn primary tap" onclick={() => video.play().then(() => (needsTap = false))}>Tap to watch</button>
 {/if}

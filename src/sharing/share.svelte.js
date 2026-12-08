@@ -6,13 +6,15 @@
 //   share.prepared   share.preparing { title, progress, error }   share.local (we play our own copy)
 //   share.gone (it's ours, but our copy isn't here)   share.source (a fetcher from the host, or null)
 //   share.syncing / share.setSyncing(on)   share.buffers [{ id, name, …, ahead, waiting }]
+//   share.addSubtitles(file) / share.removeSubtitles()   share.subtitlesError (couldn't read them)
 //   share.file(file)   share.cancel()   share.clearError()   share.rename(name)   share.enqueue()
 //   share.status(s): our player's buffer, every second   share.receive(peer, user, m, bytes)
 //   share.peerGone(peer)   share.start() → stop()
 import { storedFlag } from "../room/flag.svelte.js";
 import { createBuffers } from "./buffers.svelte.js";
-import { setMain, renameMain, mainEntry } from "./main.js";
+import { setMain, renameMain, mainEntry, setSubtitles, removeSubtitles } from "./main.js";
 import { loadPrepared } from "./store.js";
+import { readSubtitles } from "./subtitles.js";
 import { serve, fetcher } from "./transfer.js";
 
 const BUFFER_EVERY_MS = 2000;
@@ -20,6 +22,7 @@ const BUFFER_EVERY_MS = 2000;
 export function mainShare({ room, state, me, conn, queue, person }) {
   let prepared = $state(null); // the prepared copy in this browser's storage (its description)
   let preparing = $state(null); // { title, progress, error, controller } while preparing one
+  let subtitlesError = $state("");
   let myStatus = null; // our player's { ahead, waiting }
   // Viewers choose to sync (remembered in this browser; it keeps one room)
   const syncing = storedFlag("muzzies-syncing");
@@ -58,6 +61,14 @@ export function mainShare({ room, state, me, conn, queue, person }) {
       );
   }
 
+  function addSubtitles(f) {
+    subtitlesError = "";
+    readSubtitles(f).then(
+      (subtitles) => setSubtitles(room, subtitles),
+      (err) => (subtitlesError = err.message),
+    );
+  }
+
   /** How much we have ready: to everyone, every couple of seconds, while we sync and it's on */
   function sendBuffer() {
     if (!conn.link || !syncing.on || !playing || !source || !myStatus) return;
@@ -87,11 +98,16 @@ export function mainShare({ room, state, me, conn, queue, person }) {
     get buffers() {
       return bufferList;
     },
+    get subtitlesError() {
+      return subtitlesError;
+    },
     get sharer() {
       return person(host).name;
     },
     setSyncing: (on) => syncing.set(on),
     file,
+    addSubtitles,
+    removeSubtitles: () => ((subtitlesError = ""), removeSubtitles(room)),
     cancel: () => preparing?.controller.abort(),
     clearError: () => (preparing = null),
     rename: (name) => renameMain(room, name),

@@ -3,10 +3,10 @@
   // around them and drive its <video>): the seek bar across the top, showing what's loaded; below,
   // play, volume, time, then picture-in-picture and fullscreen. In fullscreen the reactions bar
   // joins them (outside fullscreen it's under the player). They hide while nobody moves the mouse.
-  //   reactions: see reactions/reactions.svelte.js
+  //   reactions: see reactions/reactions.svelte.js   captions: there are subtitles (a CC button to turn them on/off)
   import ReactionBar from "../reactions/ReactionBar.svelte";
 
-  let { reactions } = $props();
+  let { reactions, captions } = $props();
   import("./media-chrome.js"); // the elements: they come alive once loaded
 </script>
 
@@ -20,6 +20,7 @@
   <media-time-display showduration></media-time-display>
   <span class="gap"></span>
   <div class="reactions"><ReactionBar recent={reactions.recent} onsend={reactions.send} side="right" /></div>
+  {#if captions}<media-captions-button></media-captions-button>{/if}
   <media-pip-button></media-pip-button>
   <media-fullscreen-button></media-fullscreen-button>
 </media-control-bar>

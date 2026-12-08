@@ -21,6 +21,7 @@
 
 <style>
   .thumb {
+    flex-shrink: 0;
     padding: 0;
     border: 0;
     background: none;
@@ -30,14 +31,17 @@
   img {
     display: grid;
     place-items: center;
-    width: 8rem;
+    width: 6.5rem;
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 6px;
     background: #1a1c23;
     font-size: 1.8rem;
   }
+  /* Takes the room left, and long names wrap inside it */
   .info {
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: grid;
     gap: 0.2rem;
     flex: 1;
@@ -51,6 +55,7 @@
     color: var(--accent);
   }
   .remove {
+    flex-shrink: 0;
     padding: 0.3rem 0.5rem;
     color: var(--soft);
     background: none;

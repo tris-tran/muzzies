@@ -43,7 +43,7 @@
     {/key}
   {:else if item?.kind === "main" && local}
     {#key main?.id}
-      <SyncedVideo attach={fromStorage} {target} {version} {reactions} {onchange} {onended} />
+      <SyncedVideo attach={fromStorage} subtitles={main?.subtitles} {target} {version} {reactions} {onchange} {onended} />
     {/key}
   {:else if item?.kind === "main" && gone}
     <p class="empty soft">The prepared copy of {main?.name} isn’t in this browser anymore.<br />Share the file again.</p>
@@ -54,7 +54,7 @@
     </div>
   {:else if item?.kind === "main" && source}
     {#key `${main?.id}/${source.peer}`}
-      <SyncedVideo attach={fromHost} {target} {version} {reactions} {onchange} {onended} {onstatus} />
+      <SyncedVideo attach={fromHost} subtitles={main?.subtitles} {target} {version} {reactions} {onchange} {onended} {onstatus} />
     {/key}
   {:else if item?.kind === "main"}
     <p class="empty soft">
