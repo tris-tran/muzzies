@@ -34,14 +34,14 @@
     gap: 0.6rem;
     align-items: flex-start;
     align-self: stretch;
-    padding: 0.6rem 0.7rem;
-    border: 1px dashed var(--accent);
-    border-radius: 12px;
+    padding: 0.75rem 0.85rem;
+    border-radius: 14px;
+    background: var(--accent-soft);
     font-size: 0.88rem;
     line-height: 1.5;
   }
   .knock.done {
-    border-color: var(--line);
+    background: var(--raised);
     color: var(--soft);
     font-size: 0.82rem;
   }

@@ -1,9 +1,18 @@
 :root {
-  --paper: #0c0d11;
+  /* Surfaces, darkest to lightest: the page, then sections and cards on it, then what's in them
+     (inputs, chips, buttons), then hover. Depth comes from these, not from outlines. */
+  --paper: #0b0c10;
+  --surface: #15161c;
+  --raised: #1f2028;
+  --hover: #2a2b35;
   --ink: #ecebe6;
   --soft: #8b8f9b;
-  --line: #262832;
+  --line: rgba(255, 255, 255, 0.07); /* only where something must be divided */
   --accent: #e9b44c;
+  --accent-soft: rgba(233, 180, 76, 0.14);
+  --ring: 0 0 0 2px rgba(233, 180, 76, 0.55);
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
 * {
@@ -25,50 +34,120 @@ body {
 }
 code {
   padding: 0.1rem 0.4rem;
-  border-radius: 5px;
-  background: #1a1c23;
+  border-radius: 6px;
+  background: var(--raised);
   font-size: 0.9em;
   user-select: all;
 }
 input:not([type]),
-input[type="text"] {
-  padding: 0.55rem 0.9rem;
+input[type="text"],
+textarea,
+select {
+  padding: 0.6rem 1rem;
   font: inherit;
   font-size: 0.92rem;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  background: var(--raised);
+  border: 0;
+  border-radius: 12px;
   outline: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+textarea {
+  resize: vertical;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--soft);
+}
+input:not([type]):hover,
+input[type="text"]:hover,
+textarea:hover,
+select:hover {
+  background: var(--hover);
 }
 input:not([type]):focus,
-input[type="text"]:focus {
-  border-color: rgba(255, 255, 255, 0.6);
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  background: var(--raised);
+  box-shadow: var(--ring);
 }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.5rem 1rem;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.05rem;
   font: inherit;
   font-size: 0.9rem;
+  font-weight: 500;
   color: var(--ink);
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  background: var(--raised);
+  border: 0;
+  border-radius: 12px;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
 }
 .btn:hover {
-  border-color: var(--soft);
+  background: var(--hover);
+}
+.btn:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
 }
 .btn.primary {
   background: var(--accent);
-  border-color: var(--accent);
   color: #1a1408;
-  font-weight: 500;
+}
+.btn.primary:hover {
+  background: #f2c460;
 }
 .btn:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: default;
+}
+.btn:disabled:hover {
+  background: var(--raised);
+}
+.btn.primary:disabled:hover {
+  background: var(--accent);
+}
+/* Tabs, everywhere (the room's pages, chat / queue): a segmented control */
+[role="tablist"] {
+  display: inline-flex;
+  justify-self: start; /* as wide as its tabs, also in a grid */
+  gap: 0.2rem;
+  padding: 0.25rem;
+  background: var(--surface);
+  border-radius: 14px;
+}
+[role="tab"] {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--soft);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+[role="tab"]:hover {
+  color: var(--ink);
+}
+[role="tab"][aria-selected="true"] {
+  color: var(--ink);
+  background: var(--hover);
 }

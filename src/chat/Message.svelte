@@ -12,15 +12,15 @@
 
 <style>
   .bubble {
-    padding: 0.4rem 0.75rem;
-    border-radius: 14px 14px 14px 4px;
-    background: #1f2129;
+    padding: 0.45rem 0.8rem;
+    border-radius: 16px 16px 16px 5px;
+    background: var(--raised);
     font-size: 0.92rem;
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
   .bubble.mine {
-    border-radius: 14px 14px 4px 14px;
+    border-radius: 16px 16px 5px 16px;
     background: var(--accent);
     color: #1a1408;
   }

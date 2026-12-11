@@ -11,10 +11,10 @@
   import { chatMessages } from "../chat/messages.svelte.js";
   import { createClock } from "../network/clock.svelte.js";
   import People from "../people/People.svelte";
-  import ProfileEditor from "../people/ProfileEditor.svelte";
   import { roster } from "../people/roster.svelte.js";
   import { playback } from "../player/playback.js";
   import { createQueue } from "../playlist/queue.svelte.js";
+  import { createProposals } from "../proposals/proposals.svelte.js";
   import { createReactions } from "../reactions/reactions.svelte.js";
   import { mainShare } from "../sharing/share.svelte.js";
   import ChatOnly from "./ChatOnly.svelte";
@@ -33,7 +33,6 @@
   // svelte-ignore state_referenced_locally
   const pb = playback(room, me, clock);
   let ready = $state(false); // the room's saved copy is open
-  let editing = $state(false);
   const chatOnly = storedFlag("muzzies-chat-only"); // just the chat: e.g. a phone next to the big screen
 
   // svelte-ignore state_referenced_locally
@@ -49,6 +48,7 @@
   });
   const share = mainShare({ ...ctx, conn, queue, person: people.person });
   const reactions = createReactions({ post: (m) => conn.link?.post(m) });
+  const proposals = createProposals({ ...ctx, person: people.person });
   const chat = chatMessages({ ...ctx, person: people.person, knocks: () => conn.knocks });
 
   let stopped = false;
@@ -76,14 +76,13 @@
 
 <RoomHeader
   {code}
-  {profile}
+  {me}
+  bind:profile
   member={conn.member}
   chatOnly={chatOnly.on}
   ontogglechat={() => chatOnly.set(!chatOnly.on)}
-  onedit={() => (editing = !editing)}
   {onleave}
 />
-{#if editing}<div class="editor"><ProfileEditor {me} bind:profile /></div>{/if}
 
 {#if !ready}
   <!-- opening the room's saved copy: a moment -->
@@ -103,18 +102,9 @@
       player={shared.player.value}
       host={shared.meta.value.host === me.id}
       {reactions}
+      {proposals}
       chat={talk}
       said={chat.list.length}
     />
   {/if}
 {/if}
-
-<style>
-  .editor {
-    max-width: 90rem;
-    margin: 0 auto 1rem;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
-</style>

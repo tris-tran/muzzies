@@ -81,9 +81,9 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.8rem;
-    padding: 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    background: var(--surface);
   }
   form input {
     width: 100%;

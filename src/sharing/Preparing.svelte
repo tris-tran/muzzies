@@ -21,13 +21,13 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem 1rem;
-    padding: 0.7rem 1rem;
-    border: 1px dashed var(--accent);
-    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    background: var(--raised);
     font-size: 0.9rem;
   }
   .failed {
-    border-color: #c0504d;
+    background: rgba(192, 80, 77, 0.16);
   }
   span {
     flex: 1;

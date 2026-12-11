@@ -1,6 +1,6 @@
 // A Yjs type as Svelte state: `live(chat).value` is the plain-JSON copy, updated on every change.
 // liveRoom(room): every part of a room (see doc.js) that way: `state.members.value`, …, `state.stop()`.
-const PARTS = ["meta", "members", "rejected", "users", "chat", "playlist", "main", "player"];
+const PARTS = ["meta", "members", "rejected", "users", "chat", "playlist", "main", "player", "themes", "proposals", "votes", "comments"];
 
 export function live(ytype) {
   let value = $state(ytype.toJSON());

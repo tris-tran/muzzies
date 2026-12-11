@@ -55,7 +55,10 @@
 <style>
   .main {
     display: grid;
-    gap: 0.6rem;
+    gap: 0.7rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
   }
   .main:empty {
     display: none;
@@ -65,8 +68,5 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
   }
 </style>

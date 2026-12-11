@@ -47,35 +47,18 @@
     min-height: 0;
   }
   .tabs {
-    display: flex;
-    gap: 0.3rem;
-  }
-  [role="tab"] {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.9rem;
-    color: var(--soft);
-    background: none;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    font: inherit;
-    cursor: pointer;
-  }
-  [role="tab"][aria-selected="true"] {
-    color: var(--ink);
-    border-color: var(--line);
-    background: #121319;
+    align-self: flex-start;
   }
   .badge,
   .count {
     min-width: 1.3rem;
     padding: 0 0.35rem;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
     line-height: 1.3rem;
     text-align: center;
-    background: var(--line);
+    background: rgba(255, 255, 255, 0.1);
   }
   .badge {
     color: #111;
@@ -96,8 +79,7 @@
   .queue {
     padding: 0.8rem;
     overflow: hidden auto;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #121319;
+    border-radius: var(--radius);
+    background: var(--surface);
   }
 </style>

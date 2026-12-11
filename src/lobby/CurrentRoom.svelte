@@ -17,9 +17,9 @@
     align-items: center;
     gap: 0.4rem 0.8rem;
     margin: 1.5rem 0 0;
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    background: var(--surface);
     font-size: 0.9rem;
   }
   .current .soft {

@@ -5,7 +5,7 @@
 // not, they're knocking: members see it in the chat, and any of them can let them in or turn them
 // away. Unanswered for WAIT_MS: dropped. Once the room is locked (admission/rules.js), knocks are
 // ignored. While we're the ones knocking, we let nobody through and only accept the room's copy,
-// which members send once we're in.
+// which members send once we're in: just what our hello said we lack (see sync.js).
 //
 //   const conn = connection({ code, room, state, me, clock, hello, onMessage, onGone })
 //     hello(): our signed profile   onMessage(peer, user, m, bytes): from an admitted peer (not
@@ -21,7 +21,7 @@ import { verify, idOf } from "../people/identity.js";
 import { profileText } from "../people/profile.js";
 import { NOBODY } from "../people/roster.svelte.js";
 import { roomKey } from "./codes.js";
-import { syncOver } from "./doc.js";
+import { syncOver } from "./sync.js";
 
 // How long a knock waits for an answer (VITE_KNOCK_WAIT_MS at build time, for trying it out)
 const WAIT_MS = Number(import.meta.env.VITE_KNOCK_WAIT_MS) || 2 * 60_000;
@@ -45,6 +45,7 @@ export function connection({ code, room, state, me, clock, hello, onMessage, onG
   const admitted = new SvelteSet(); // peers let through the link
   const knocks = $state({}); // user id -> { user, peer, name, emoji, color, at, status: 'waiting' | 'gone' }
   const helloProfiles = {}; // user id -> the profile in their hello
+  const helloSync = {}; // peer -> what their copy of the doc has, from their hello (see sync.js)
   const member = $derived(!!state.members.value[me.id]);
   const locked = $derived(lockedDown(state.rejected.value));
   const online = $derived([me.id, ...Object.values(peerUser).filter((id) => id && state.members.value[id])]);
@@ -52,21 +53,22 @@ export function connection({ code, room, state, me, clock, hello, onMessage, onG
   async function onPeers(ids) {
     for (const peer of Object.keys(peerUser).filter((p) => !ids.includes(p))) {
       delete peerUser[peer];
+      delete helloSync[peer];
       admitted.delete(peer);
       onGone(peer);
     }
     for (const peer of ids.filter((id) => !(id in peerUser))) {
       peerUser[peer] = null; // connected, not checked yet
       // The only thing anyone gets before being let in: who we are
-      link.greet(peer, { type: "hello", key: me.key, sig: await me.sign(helloText(link.id, peer)), profile: hello() });
+      link.greet(peer, { type: "hello", key: me.key, sig: await me.sign(helloText(link.id, peer)), profile: hello(), have: sync?.hello() });
     }
   }
 
   function receive(peer, m, bytes) {
     if (m?.type === "hello") return checkHello(peer, m);
     // While we're knocking: only the room's copy (members send it once we're in)
-    if (!admitted.has(peer)) return !member && peerUser[peer] && sync?.receive(m);
-    if (sync?.receive(m) || clock.receive(link, peer, peerUser[peer], m)) return;
+    if (!admitted.has(peer)) return !member && peerUser[peer] && sync?.receive(peer, m, bytes);
+    if (sync?.receive(peer, m, bytes) || clock.receive(link, peer, peerUser[peer], m)) return;
     onMessage(peer, peerUser[peer], m, bytes);
   }
 
@@ -75,6 +77,7 @@ export function connection({ code, room, state, me, clock, hello, onMessage, onG
     if (!m.key || typeof m.sig !== "string" || !(await verify(m.key, helloText(peer, link.id), m.sig))) return;
     const id = await idOf(m.key);
     helloProfiles[id] = await helloProfile(m.key, m.profile);
+    helloSync[peer] = m.have;
     if (peer in peerUser) peerUser[peer] = id;
   }
 
@@ -93,7 +96,7 @@ export function connection({ code, room, state, me, clock, hello, onMessage, onG
   function admit(peer) {
     admitted.add(peer);
     link.admit(peer);
-    sync.welcome(peer);
+    sync.welcome(peer, helloSync[peer]); // just what they lack
     clock.ping(link, peer);
   }
 

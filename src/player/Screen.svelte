@@ -59,9 +59,10 @@
   .frame {
     display: flex;
     flex-direction: column;
-    border-radius: 14px;
+    border-radius: var(--radius);
     background: #000;
     overflow: hidden;
+    box-shadow: var(--shadow);
   }
   .screen {
     position: relative;
@@ -85,9 +86,8 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.45rem 0.6rem;
-    background: #121319;
-    border-top: 1px solid var(--line);
+    padding: 0.5rem 0.6rem;
+    background: var(--surface);
   }
   .strip.slim {
     justify-content: flex-end;
@@ -98,23 +98,11 @@
   }
   .icon,
   .tab {
-    padding: 0.2rem 0.55rem;
-    font: inherit;
-    font-size: 1.1rem;
-    line-height: 1;
-    color: var(--soft);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .tab {
     font-size: 0.8rem;
-    border: 0;
   }
   .icon:hover,
   .tab:hover {
     color: var(--ink);
-    background: var(--line);
+    background: var(--raised);
   }
 </style>

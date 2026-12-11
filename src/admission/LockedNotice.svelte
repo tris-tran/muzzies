@@ -11,9 +11,10 @@
   .locked {
     max-width: 90rem;
     margin: 0 auto 1rem;
-    padding: 0.6rem 1rem;
-    border: 1px solid #c0504d;
-    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(192, 80, 77, 0.16);
+    color: #f3b9b7;
     font-size: 0.88rem;
   }
 </style>

@@ -15,6 +15,13 @@ Watch videos together, like watch2gether. A static site with no backend of its o
   read into WebVTT in their browser (UTF-8 or the old Windows encoding) and kept in the room with the
   main video, so everyone gets it; they show from the start, and each viewer turns them off with CC.
   Sharing another video drops them.
+- **Movie proposals**, by theme: a second page in the room (tabs: Watch / Proposals; the chat stays
+  beside it, and the player keeps playing). Anyone makes a theme ("Horror night") and proposes movies
+  in it: a title, a YouTube trailer (its picture on the card; click to watch it in a modal, just
+  you, not the room's player) and links (IMDb…; a YouTube one can go straight into the queue). Everyone
+  likes or dislikes each (one vote, click again to take it back) and comments; best liked first.
+  ＋ Propose a movie and ✎ open the same form in a modal: anyone can edit a proposal (title, links, theme), and the card says who did last.
+  Who made something, or the host, can remove it.
 - **Chat only**: a switch that hides the player, for chatting on a phone while the video is on another
   screen (the phone is a person of its own, for now). It has the same Chat and Queue tabs.
 - **Reactions**: tap an emoji (the bar's, or ＋ for all of them) and a burst of it (15 over 1.5 s)
@@ -45,6 +52,11 @@ Watch videos together, like watch2gether. A static site with no backend of its o
   playlist and player state (`src/room/doc.js`). Every browser keeps a copy in IndexedDB, and copies
   merge whenever two browsers meet. So the room's history survives reloads and lives on with
   whoever is in it.
+- **Keeping copies in step** (`src/room/sync.js`): Yjs's own sync protocol (`y-protocols`, as in
+  y-webrtc), over our link and only once someone is let in. Each hello says what that copy has; the
+  member who lets them in answers with just what they lack (coming back after a day: that day's
+  changes), then every change goes out as it happens. Binary, in 64 kB pieces, so a big room's first
+  sync fits the data channel's message limit and doesn't hold up play / pause behind it.
 - **Finding each other**: every browser in a room announces the same made-up torrent to public
   WebTorrent trackers, which pass WebRTC offers and answers between them. After that, browsers talk
   directly over a data channel (`src/network/link.js`). The Yjs updates travel over it.
@@ -81,10 +93,10 @@ Watch videos together, like watch2gether. A static site with no backend of its o
 src/
   App.svelte          lobby or room
   lobby/              Lobby: create a room, or join one
-  room/               Room (opens the doc, wires the parts), RoomHeader, RoomFull (the main layout),
-                      SidePanel (chat and queue tabs, beside the player
-                      or in ChatOnly),
-                      connection.svelte.js (the link + who gets through), doc.js (the Yjs doc and its sync),
+  room/               Room (opens the doc, wires the parts), RoomHeader (+ the profile editor), RoomFull
+                      (the main layout: PageTabs, Watch / Proposals), SidePanel (chat and queue tabs,
+                      beside the page or in ChatOnly),
+                      connection.svelte.js (the link + who gets through), doc.js (the Yjs doc), sync.js (keeping copies in step),
                       codes.js (room codes), live.svelte.js (Yjs types as Svelte state), flag.svelte.js,
                       single.js + OneTab (one tab per browser)
   admission/          knocking: JoinRequest (the card in the chat), Waiting (the newcomer's screen),
@@ -93,6 +105,10 @@ src/
                       ProfileEditor, People, Ping
   chat/               Chat, Message, messages.svelte.js (messages + knocks)
   playlist/           Playlist, QueueItem, queue.svelte.js
+  proposals/          proposals.svelte.js (themes, proposals, votes, comments in the doc), links.js,
+                      ProposalsPage, ThemeBar, ProposalCard, ProposalForm (propose / edit, in a
+                      modal), Trailer (picture + player modal), Links, Comments
+  ui/                 Modal (a <dialog>: focus inside, Escape or a click outside closes it)
   player/             Player (picks one of:) YouTubePlayer, SyncedVideo (+ VideoBar, media-chrome.js: its controls);
                       Screen (the frame: reactions, fullscreen); playback.js (the room's player state),
                       follow.js (keeping in step), NowPlaying (chat only), youtube.js

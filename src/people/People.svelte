@@ -62,17 +62,15 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.2rem 0.7rem 0.2rem 0.2rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
     font: inherit;
     font-size: 0.85rem;
     color: var(--ink);
-    background: none;
-    border: 1px solid var(--line);
+    background: var(--surface);
+    border: 0;
     border-radius: 999px;
     cursor: pointer;
-  }
-  ul button.on {
-    border-color: var(--soft);
+    transition: background 0.15s;
   }
   ul button.offline {
     opacity: 0.45;
@@ -81,12 +79,16 @@
     display: flex;
     gap: 0.8rem;
     margin-top: 0.6rem;
-    padding: 0.8rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--surface);
     font-size: 0.85rem;
   }
   .card p {
     margin: 0.3rem 0 0;
+  }
+  ul button:hover,
+  ul button.on {
+    background: var(--raised);
   }
 </style>

@@ -35,7 +35,7 @@
   }
   /* .dark: the picker's own dark theme (this site is dark, whatever the system says) */
   emoji-picker.dark {
-    --background: #1a1c23;
+    --background: var(--raised);
   }
   emoji-picker {
     --num-columns: 8;

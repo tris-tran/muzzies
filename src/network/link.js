@@ -17,6 +17,7 @@
 //   link.post(value, to?)           JSON to every admitted peer (or just `to`, if admitted)
 //   await link.sendBytes(peer, header, bytes)   header + bytes to one admitted peer; waits while
 //                                   the channel is full, so a big file doesn't pile up in memory
+//   await link.postBytes(header, bytes)          the same, to every admitted peer
 //   link.close()
 // onPeers(ids), onMessage(peer, value, bytes?)   (bytes: a Uint8Array, for binary messages)
 
@@ -230,6 +231,9 @@ export async function connect({ room, onPeers, onMessage, onLog }) {
       if (p.dc.readyState !== "open" || peers.get(peer) !== p) return false;
       p.dc.send(pack(header, bytes));
       return true;
+    },
+    async postBytes(header, bytes) {
+      await Promise.all([...peers.keys()].map((peer) => this.sendBytes(peer, header, bytes)));
     },
     close() {
       done = true;

@@ -34,13 +34,12 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
-    padding: 0 0.8rem;
     font-size: 0.88rem;
   }
   .cc {
-    padding: 0.05rem 0.3rem;
-    border: 1px solid currentColor;
-    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: var(--raised);
     font-size: 0.7rem;
     font-weight: 600;
   }
@@ -60,7 +59,6 @@
   }
   .error {
     margin: 0;
-    padding: 0 0.8rem;
     color: #f08a8a;
     font-size: 0.85rem;
   }

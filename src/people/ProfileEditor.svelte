@@ -55,29 +55,32 @@
     gap: 0.25rem;
   }
   .pick {
-    padding: 0.2rem 0.35rem;
+    padding: 0.25rem 0.4rem;
     font-size: 1.2rem;
     line-height: 1;
     background: none;
-    border: 1px solid transparent;
-    border-radius: 8px;
+    border: 0;
+    border-radius: 10px;
     cursor: pointer;
-  }
-  .pick.on {
-    border-color: var(--soft);
   }
   .dot {
     width: 1.4rem;
     height: 1.4rem;
-    border: 2px solid transparent;
+    border: 0;
     border-radius: 50%;
     cursor: pointer;
   }
   .dot.on {
-    border-color: var(--ink);
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 4px var(--ink);
   }
   .code {
     margin: 0;
     font-size: 0.85rem;
+  }
+  .pick:hover,
+  .pick.on {
+    background: var(--raised);
   }
 </style>

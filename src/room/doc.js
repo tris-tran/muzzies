@@ -1,5 +1,5 @@
 // The room as one shared object: a Yjs document. Everyone in the room holds a copy (kept in this
-// browser too, with IndexedDB) and the copies merge whenever two browsers meet.
+// browser too, with IndexedDB) and the copies merge whenever two browsers meet (see sync.js).
 // A browser keeps one room: opening another one deletes every other room's copy here (the room
 // itself lives on with its other members; coming back means getting its copy from them again).
 //
@@ -11,6 +11,12 @@
 //   main      Y.Map   the main video: the one file the host shares (see sharing/main.js)
 //   playlist  Y.Array the queue: { id, kind: 'youtube', videoId, from, at } | { id, kind: 'main', from, at }
 //   player    Y.Map   what's on and where (see player/playback.js)
+//   Movie proposals, by theme (see proposals/proposals.svelte.js): flat maps, keyed so that people
+//   writing at once never overwrite each other
+//   themes    Y.Map   id -> { name, from, at }
+//   proposals Y.Map   id -> { theme, title, links: [url], from, at, edited?: { by, at } }   (anyone edits)
+//   votes     Y.Map   "proposal:user" -> { proposal, user, vote: 1 | -1 }   (one each: like or dislike)
+//   comments  Y.Map   id -> { proposal, from, text, at }
 import * as Y from "yjs";
 import { IndexeddbPersistence } from "y-indexeddb";
 
@@ -50,34 +56,12 @@ export function openRoom(code) {
     playlist: doc.getArray("playlist"),
     main: doc.getMap("main"),
     player: doc.getMap("player"),
+    themes: doc.getMap("themes"),
+    proposals: doc.getMap("proposals"),
+    votes: doc.getMap("votes"),
+    comments: doc.getMap("comments"),
     close: () => (saved.destroy(), doc.destroy()),
   };
 }
 
 export const newId = () => crypto.randomUUID().slice(0, 13);
-
-// --- Keeping copies in step over the room's link ----------------------------------------------------
-// Simple on purpose: when someone connects, send them everything we have; after that, send every
-// change. Yjs merges, so receiving something twice does no harm.
-const toBase64 = (u8) => btoa(Array.from(u8, (b) => String.fromCharCode(b)).join(""));
-const fromBase64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-const FROM_LINK = Symbol("link");
-
-/** Wires a room's doc to the link. Returns { welcome(peer), receive(message), stop() } */
-export function syncOver(doc, link) {
-  const onUpdate = (update, origin) => origin !== FROM_LINK && link.post({ type: "y", update: toBase64(update) });
-  doc.on("update", onUpdate);
-  return {
-    welcome: (peer) => link.post({ type: "y", update: toBase64(Y.encodeStateAsUpdate(doc)) }, peer),
-    receive(m) {
-      if (m?.type !== "y" || typeof m.update !== "string") return false;
-      try {
-        Y.applyUpdate(doc, fromBase64(m.update), FROM_LINK);
-      } catch {
-        /* a broken update: ignore it */
-      }
-      return true;
-    },
-    stop: () => doc.off("update", onUpdate),
-  };
-}

@@ -40,9 +40,9 @@
     align-items: center;
     gap: 0.6rem;
     margin: 0;
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius);
+    background: var(--surface);
     font-size: 0.92rem;
   }
   .state {

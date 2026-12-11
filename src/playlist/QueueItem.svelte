@@ -34,8 +34,8 @@
     width: 6.5rem;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: 6px;
-    background: #1a1c23;
+    border-radius: 10px;
+    background: var(--raised);
     font-size: 1.8rem;
   }
   /* Takes the room left, and long names wrap inside it */

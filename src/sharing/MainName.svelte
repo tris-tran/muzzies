@@ -24,17 +24,17 @@
     font-weight: 500;
   }
   input {
-    padding: 0.35rem 0.7rem;
+    padding: 0.4rem 0.7rem;
+    margin-left: -0.7rem;
     font: inherit;
     font-weight: 500;
     color: var(--ink);
     background: none;
-    border: 1px solid transparent;
-    border-radius: 999px;
+    border: 0;
+    border-radius: 10px;
   }
   input:hover,
   input:focus {
-    border-color: var(--line);
-    outline: none;
+    box-shadow: var(--ring);
   }
 </style>

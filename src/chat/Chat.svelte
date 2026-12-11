@@ -54,15 +54,14 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #121319;
+    border-radius: var(--radius);
+    background: var(--surface);
   }
   ul {
     flex: 1;
     min-height: 0;
     margin: 0;
-    padding: 0.8rem;
+    padding: 1rem;
     list-style: none;
     overflow-y: auto;
     display: flex;
@@ -90,15 +89,15 @@
   form {
     display: flex;
     gap: 0.4rem;
-    padding: 0.6rem 0.8rem 0.8rem;
+    padding: 0.7rem;
+    border-top: 1px solid var(--line);
   }
   form input {
     flex: 1;
     min-width: 0;
   }
   form button {
-    width: 2.4rem;
+    width: 2.5rem;
     padding: 0;
-    justify-content: center;
   }
 </style>

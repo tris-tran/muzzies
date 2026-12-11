@@ -1,8 +1,12 @@
 <script>
-  // The room's top bar: back to the lobby, the room code, chat only, the invite link, your profile.
-  //   member: we're in (not knocking)   chatOnly   ontogglechat(), onedit(), onleave()
-  let { code, profile, member, chatOnly, ontogglechat, onedit, onleave } = $props();
+  // The room's top bar: back to the lobby, the room code, chat only, the invite link, your profile
+  // (click it to change it: the editor opens under the bar).
+  //   me: our identity   profile (bindable)   member: we're in (not knocking)   chatOnly   ontogglechat(), onleave()
+  import ProfileEditor from "../people/ProfileEditor.svelte";
+
+  let { code, me, profile = $bindable(), member, chatOnly, ontogglechat, onleave } = $props();
   let copied = $state(false);
+  let editing = $state(false);
 
   function invite() {
     navigator.clipboard?.writeText(location.href).then(() => {
@@ -29,8 +33,9 @@
       {#if copied}Copied ✓{:else}Copy invite link{/if}
     </button>
   {/if}
-  <button type="button" class="btn" onclick={onedit}>{profile.emoji} {profile.name || "You"}</button>
+  <button type="button" class="btn" onclick={() => (editing = !editing)}>{profile.emoji} {profile.name || "You"}</button>
 </header>
+{#if editing}<div class="editor"><ProfileEditor {me} bind:profile /></div>{/if}
 
 <style>
   header {
@@ -49,8 +54,16 @@
     font-size: 1.2rem;
     font-weight: 500;
   }
+  .editor {
+    max-width: 90rem;
+    margin: 0 auto 1rem;
+    padding: 1.2rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
   .on {
-    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
   @media (max-width: 620px) {
     h1 {

@@ -32,18 +32,18 @@
     display: inline-flex;
   }
   .face {
-    padding: 0.25rem 0.5rem;
+    padding: 0.3rem 0.55rem;
     font: inherit;
     font-size: 1.15rem;
     line-height: 1;
     color: var(--soft);
-    background: none;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    background: var(--surface);
+    border: 0;
+    border-radius: 12px;
     cursor: pointer;
   }
   .face:hover {
     color: var(--ink);
-    background: var(--line);
+    background: var(--raised);
   }
 </style>

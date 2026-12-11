@@ -75,6 +75,6 @@
   .reactions :global(button) {
     color: #fff;
     font-size: 1.1rem;
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
   }
 </style>

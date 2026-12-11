@@ -56,11 +56,14 @@
     min-width: 0;
     align-items: center;
     gap: 0.8rem;
-    padding: 0.3rem;
-    border: 1px solid transparent;
-    border-radius: 10px;
+    padding: 0.35rem;
+    border-radius: 14px;
+    transition: background 0.15s;
   }
   li.current {
-    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  li:hover {
+    background: var(--raised);
   }
 </style>
